@@ -1,6 +1,15 @@
 # Changelog
 
 
+## v0.0.4
+
+[compare changes](https://github.com/maicon-vieira-dx/pf-module/compare/v0.0.3...v0.0.4)
+
+### 🩹 Fixes
+
+- Removendo node_modules do pacote pt 4 ([b4ff5a9](https://github.com/maicon-vieira-dx/pf-module/commit/b4ff5a9))
+
+
 ## v0.0.3
 
 [compare changes](https://github.com/maicon-vieira-dx/pf-module/compare/v0.0.2...v0.0.3)
