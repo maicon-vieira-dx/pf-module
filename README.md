@@ -25,15 +25,63 @@ Install the module into your Nuxt application with:
 npx nuxi module add @maicon-vieira-dx/components
 ```
 
+### Vuetify and Tailwind CSS
+
+The module registers the components (`MButton`, `MCard`, `MDialog`) and a global stylesheet that imports Tailwind CSS. It does not set up Vuetify or Tailwind CSS for you, so your app needs both.
+
+```bash
+npm install vuetify vite-plugin-vuetify @mdi/font tailwindcss @tailwindcss/vite
+```
+
+`nuxt.config.ts`:
+
+```ts
+import tailwindcss from '@tailwindcss/vite'
+import vuetify, { transformAssetUrls } from 'vite-plugin-vuetify'
+
+export default defineNuxtConfig({
+  modules: [
+    '@maicon-vieira-dx/components',
+    (_options, nuxt) => {
+      nuxt.hooks.hook('vite:extendConfig', (config) => {
+        // @ts-expect-error
+        config.plugins.push(vuetify({ autoImport: true }))
+      })
+    },
+  ],
+  vite: {
+    vue: { template: { transformAssetUrls } },
+    plugins: [tailwindcss()],
+  },
+  build: { transpile: ['vuetify'] },
+})
+```
+
+`app/plugins/vuetify.ts` (or `plugins/vuetify.ts` if your project has no `app/` directory):
+
+```ts
+import '@mdi/font/css/materialdesignicons.css'
+import 'vuetify/styles'
+import { createVuetify } from 'vuetify'
+
+export default defineNuxtPlugin((app) => {
+  app.vueApp.use(createVuetify({}))
+})
+```
+
+## License
+
+[MIT](./LICENSE)
+
 <!-- Badges -->
-[npm-version-src]: https://img.shields.io/npm/v/my-module/latest.svg?style=flat&colorA=020420&colorB=00DC82
-[npm-version-href]: https://npmjs.com/package/my-module
+[npm-version-src]: https://img.shields.io/npm/v/@maicon-vieira-dx/components/latest.svg?style=flat&colorA=020420&colorB=00DC82
+[npm-version-href]: https://npmjs.com/package/@maicon-vieira-dx/components
 
-[npm-downloads-src]: https://img.shields.io/npm/dm/my-module.svg?style=flat&colorA=020420&colorB=00DC82
-[npm-downloads-href]: https://npm.chart.dev/my-module
+[npm-downloads-src]: https://img.shields.io/npm/dm/@maicon-vieira-dx/components.svg?style=flat&colorA=020420&colorB=00DC82
+[npm-downloads-href]: https://npm.chart.dev/@maicon-vieira-dx/components
 
-[license-src]: https://img.shields.io/npm/l/my-module.svg?style=flat&colorA=020420&colorB=00DC82
-[license-href]: https://npmjs.com/package/my-module
+[license-src]: https://img.shields.io/npm/l/@maicon-vieira-dx/components.svg?style=flat&colorA=020420&colorB=00DC82
+[license-href]: https://npmjs.com/package/@maicon-vieira-dx/components
 
 [nuxt-src]: https://img.shields.io/badge/Nuxt-020420?logo=nuxt.js
 [nuxt-href]: https://nuxt.com
