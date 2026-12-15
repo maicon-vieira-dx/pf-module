@@ -27,7 +27,7 @@ npx nuxi module add @maicon-vieira-dx/components
 
 ### Vuetify and Tailwind CSS
 
-The module registers the components (`MButton`, `MCard`, `MDialog`) and a global stylesheet that imports Tailwind CSS. It does not set up Vuetify or Tailwind CSS for you, so your app needs both.
+The module registers the components (`MButton`, `MCard`, `MDialog`) and a global stylesheet that imports Tailwind CSS. It does not set up Vuetify or Tailwind CSS for you, so your app needs both, together with Nuxt `>=4` (peer dependencies: `nuxt >=4`, `vuetify ^3.10`, `tailwindcss ^4.1`).
 
 ```bash
 npm install vuetify vite-plugin-vuetify @mdi/font tailwindcss @tailwindcss/vite
