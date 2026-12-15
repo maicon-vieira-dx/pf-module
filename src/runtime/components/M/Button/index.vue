@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import type { IMButton } from '@/types/MButton';
+import type { IMButton } from '../../../types/MButton';
 
 const props = withDefaults(defineProps<IMButton>(), {
   density: 'default',

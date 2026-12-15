@@ -1,5 +1,7 @@
 <script lang="ts" setup>
-import type { IMDialog } from "@/types/MDialog";
+import type { IMDialog } from "../../../types/MDialog";
+import MButton from "../Button/index.vue";
+import MCard from "../Card/index.vue";
 import { computed, useAttrs } from "vue";
 
 const slots = ["default", "append", "title", "text", "actions"];

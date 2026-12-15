@@ -4,8 +4,8 @@ export interface ModuleOptions {}
 
 export default defineNuxtModule<ModuleOptions>({
   meta: {
-    name: 'maicon-components-module',
-    configKey: 'maiconComponentsModule',
+    name: '@maicon-vieira-dx/components',
+    configKey: 'maiconComponents',
   },
   defaults: {},
   setup(_options, _nuxt) {
@@ -15,8 +15,6 @@ export default defineNuxtModule<ModuleOptions>({
       prefix: 'M',
     });
 
-    _nuxt.options.alias["@/types"] = resolver.resolve("runtime/types");
-    _nuxt.options.alias["@/components"] = resolver.resolve("runtime/components");
     _nuxt.options.css.push(resolver.resolve('runtime/assets/css/main.css'))
   },
 })
