@@ -3,6 +3,7 @@
 [![npm version][npm-version-src]][npm-version-href]
 [![npm downloads][npm-downloads-src]][npm-downloads-href]
 [![License][license-src]][license-href]
+[![CI](https://github.com/maicon-vieira-dx/pf-module/actions/workflows/ci.yml/badge.svg)](https://github.com/maicon-vieira-dx/pf-module/actions/workflows/ci.yml)
 [![Nuxt][nuxt-src]][nuxt-href]
 
 A Nuxt module that provides a set of reusable UI components built on top of [Vuetify](https://vuetifyjs.com/).  

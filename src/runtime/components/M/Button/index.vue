@@ -9,11 +9,10 @@ const props = withDefaults(defineProps<IMButton>(), {
 </script>
 
 <template>
-  <v-skeleton-loader type="button" v-if="isLoading">
-  </v-skeleton-loader>
+  <v-skeleton-loader v-if="isLoading" type="button" />
   <v-btn v-else v-bind="props" :class="`btn-${variant}`">
     <template v-if="!$props.text" #default>
-      <slot></slot>
+      <slot />
     </template>
   </v-btn>
 </template>

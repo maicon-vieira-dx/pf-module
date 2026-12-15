@@ -32,14 +32,14 @@ const buttonAttrs = computed(() => {
 
 <template>
     <v-dialog v-bind="props">
-        <template v-slot:activator="{ props: activatorProps }">
-            <slot name="activator" v-if="$slots.activator" :props="activatorProps"></slot>
-            <MButton v-bind="{ ...buttonAttrs, ...activatorProps }" v-else></MButton>
+        <template #activator="{ props: activatorProps }">
+            <slot v-if="$slots.activator" name="activator" :props="activatorProps" />
+            <MButton v-else v-bind="{ ...buttonAttrs, ...activatorProps }" />
         </template>
-        <template v-slot:default="{ isActive }">
+        <template #default="{ isActive }">
             <MCard v-bind="$attrs">
-                <template v-for="name in slots" :key="name" v-slot:[name]>
-                    <slot :name="name" v-bind="{ isActive }" v-if="$slots[name]"></slot>
+                <template v-for="name in slots" :key="name" #[name]>
+                    <slot v-if="$slots[name]" :name="name" v-bind="{ isActive }" />
                 </template>
             </MCard>
         </template>

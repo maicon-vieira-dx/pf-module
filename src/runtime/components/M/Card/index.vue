@@ -13,10 +13,10 @@ const props = withDefaults(defineProps<IMCard>(), {
 <template>
     <v-card v-bind="props" :class="`v-card-${variant}`">
     <template v-for="name in slots" :key="name">
-      <slot :name="name" v-if="$slots[name]" />
+      <slot v-if="$slots[name]" :name="name" />
     </template>
     <template v-if="$slots.loader" #loader="{ color, isActive }">
-      <slot name="loader" :color="color" :isActive="isActive" />
+      <slot name="loader" :color="color" :is-active="isActive" />
     </template>
   </v-card>
 </template>

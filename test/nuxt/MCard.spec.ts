@@ -1,5 +1,5 @@
 import MCard from "@/components/M/Card/index.vue";
-import { IMCard } from "@/types/MCard";
+import type { IMCard } from "@/types/MCard";
 import { mount, shallowMount } from "@vue/test-utils";
 import { describe, expect, it } from "vitest";
 
