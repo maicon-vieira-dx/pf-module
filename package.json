@@ -1,7 +1,7 @@
 {
   "name": "@maicon-vieira-dx/components",
   "version": "0.0.13",
-  "description": "My components",
+  "description": "Módulo Nuxt com componentes Vuetify (MButton, MCard, MDialog) prontos para uso, com tipos e estilos em Tailwind.",
   "license": "MIT",
   "type": "module",
   "repository": {
@@ -65,6 +65,19 @@
     "nuxt": ">=4.0.0",
     "vuetify": "^3.10.0",
     "tailwindcss": "^4.1.0"
+  },
+  "keywords": [
+    "nuxt",
+    "nuxt-module",
+    "vuetify",
+    "vue",
+    "components",
+    "tailwindcss",
+    "typescript"
+  ],
+  "homepage": "https://github.com/maicon-vieira-dx/pf-module#readme",
+  "bugs": {
+    "url": "https://github.com/maicon-vieira-dx/pf-module/issues"
   },
   "overrides": {
     "esbuild": "^0.28.0"
