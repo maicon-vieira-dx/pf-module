@@ -1,8 +1,7 @@
 import MCard from "@/components/M/Card/index.vue";
 import { IMCard } from "@/types/MCard";
 import { mount, shallowMount } from "@vue/test-utils";
-import { describe } from "node:test";
-import { expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 
 describe("Default", () => {
   it("should exist", () => {
@@ -12,17 +11,17 @@ describe("Default", () => {
 
   it("should contain default elevation", () => {
     const wrapper = shallowMount(MCard);
-    expect(wrapper.props("elevation")).toBe(0);
+    expect(wrapper.props("elevation")).toBe(1);
   });
 
   it("should contain default variant", () => {
     const wrapper = shallowMount(MCard);
-    expect(wrapper.classes()).contains("v-card-undefined");
+    expect(wrapper.classes()).toContain("v-card-elevated");
   });
 });
 
 describe("Variant", () => {
-  it.each(["flat", "tonal", "plain", "outlined"] as IMCard["variant"][])(
+  it.each(["flat", "elevated", "tonal", "plain", "outlined"] as IMCard["variant"][])(
     "%s should have correct variant",
     (variant: IMCard['variant']) => {
       const wrapper = shallowMount(MCard, { props: { variant } });
@@ -42,7 +41,7 @@ describe("Density", () => {
 });
 
 describe("Elevation", () => {
-  it.each(Array.from({ length: 24 }, (_, i) => [i + 1]))(
+  it.each(Array.from({ length: 25 }, (_, i) => [i]))(
     "%s should have correct elevation",
     (elevation: number) => {
       const wrapper = shallowMount(MCard, { props: { elevation } });

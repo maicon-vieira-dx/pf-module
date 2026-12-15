@@ -4,6 +4,7 @@ import type { IMCard } from '../../../types/MCard';
 const slots = ["image", "prepend", "default", "title", "subtitle", "text", "loader", "append", "actions", "item"];
 const props = withDefaults(defineProps<IMCard>(), {
     elevation: 1,
+    variant: 'elevated',
     tag: 'div',
     density: 'default'
 });
